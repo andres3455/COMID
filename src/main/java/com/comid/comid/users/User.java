@@ -43,6 +43,10 @@ public class User {
 
     protected User() {
     }
+    
+    public static User create(){
+        return new User();
+    }
 
     @PrePersist
     protected void onCreate() {
