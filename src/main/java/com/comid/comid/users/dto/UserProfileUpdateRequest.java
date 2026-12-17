@@ -20,6 +20,8 @@ public record UserProfileUpdateRequest(
         @Size(max = 5, message = "El idioma no puede superar los 5 caracteres")
         String language,
 
+
+        @Size(max = 2048)
         String profileImageUrl
 
 ) {

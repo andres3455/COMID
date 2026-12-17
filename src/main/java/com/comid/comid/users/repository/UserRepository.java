@@ -4,6 +4,7 @@ import com.comid.comid.users.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
@@ -12,4 +13,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmailIgnoreCase(String email);
 
     boolean existsByPhone(String phone);
+
+    Optional<User> findByAuthUserId(UUID authUserId);
+
+    boolean existsByAuthUserId(UUID authUserId);
+
 }

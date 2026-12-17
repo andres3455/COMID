@@ -9,6 +9,6 @@ import java.util.List;
 public interface UserRoleRepository extends JpaRepository<UserRole, UserRoleId> {
     
     List<UserRole> findAllByUser_Id(Long userId);
-
+    
     boolean existsByUser_IdAndRole_Id(Long userId, Short roleId);
 }
