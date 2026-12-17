@@ -2,6 +2,7 @@ package com.comid.comid.users;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Entity
 @Table(name = "USERS")
@@ -14,7 +15,7 @@ public class User {
     @Column(name = "email", nullable = false, unique = true, length = 255)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 255)
+    @Column(name = "password_hash", length = 255)
     private String passwordHash;
 
     @Column(name = "first_name", nullable = false, length = 100)
@@ -41,7 +42,14 @@ public class User {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    @Column(name = "auth_user_id", unique = true )
+    private UUID authUserId;
+
     protected User() {
+    }
+    
+    public static User create(){
+        return new User();
     }
 
     @PrePersist
@@ -87,4 +95,12 @@ public class User {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+    public UUID getAuthUserId(){
+        return authUserId;
+    }
+
+    public void setAuthUserId(UUID authUserId){
+        this.authUserId = authUserId;
+    }
 }

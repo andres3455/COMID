@@ -4,6 +4,15 @@ spring:
     username: postgres.wmepogyldfqoytcqokmr
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+  
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SUPABASE_JWT_ISSUER}
+          jwt-set-uri: ${SUPABASE_JWKS_URL}
+          audiences: authenticated
+          jws_algorithm: -ES256
 
   flyway:
     enabled: TRUE
