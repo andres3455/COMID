@@ -21,6 +21,7 @@ spring:
     schemas: public
     baseline-on-migrate: true
     baseline-version: 0
+    validate-migration-naming: true
 
   jpa:
     hibernate:
